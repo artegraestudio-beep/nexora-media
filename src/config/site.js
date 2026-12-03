@@ -32,14 +32,14 @@ export const SITE = {
 
 /** Datos de contacto públicos. Vacío = pendiente (no se muestra). */
 export const CONTACT = {
-  // Correo profesional real, p. ej. 'hola@tudominio.es'.  [PENDIENTE]
-  email: fromEnv('VITE_CONTACT_EMAIL', ''),
-  // Teléfono en formato internacional SOLO dígitos para WhatsApp, p. ej. '34600000000'.  [PENDIENTE]
-  whatsappNumber: fromEnv('VITE_WHATSAPP_NUMBER', ''),
-  // Teléfono visible (opcional), p. ej. '+34 600 000 000'.  [PENDIENTE]
-  phone: '',
+  email: fromEnv('VITE_CONTACT_EMAIL', 'kiddloremzzz@gmail.com'),
+  // Internacional, solo dígitos, para wa.me (España +34).
+  whatsappNumber: fromEnv('VITE_WHATSAPP_NUMBER', '34663821909'),
+  // Teléfono visible y enlace tel:.
+  phone: fromEnv('VITE_CONTACT_PHONE', '+34 663 82 19 09'),
   // Mensaje inicial que se rellena al abrir WhatsApp.
-  whatsappMessage: 'Hola, vengo de la web de NEXORA MEDIA y me gustaría pedir información sobre una página web.',
+  whatsappMessage:
+    'Hola, vengo de la web de NEXORA MEDIA y me gustaría pedir información sobre una página web.',
   // Redes sociales: solo se muestran las que tengan URL.
   social: {
     instagram: '',
@@ -51,28 +51,36 @@ export const CONTACT = {
 
 /**
  * FORMULARIO DE CONTACTO
- * Proveedores gratuitos compatibles (envío POST desde web estática):
- *  - 'formspree'  -> endpoint: 'https://formspree.io/f/XXXXXXX'
- *  - 'web3forms'  -> endpoint: 'https://api.web3forms.com/submit' + accessKey
- *  - 'getform'    -> endpoint: 'https://getform.io/f/XXXXXXX'
+ * Proveedor actual: FormSubmit (https://formsubmit.co/ajax/<correo>), gratuito y sin cuenta.
+ * El primer envío real envía un correo de activación a ese buzón; hasta que se pulse el
+ * enlace, las solicitudes no llegan. No simular envíos de prueba desde el desarrollo.
+ *
+ * Otros proveedores compatibles si se cambia `provider` y `endpoint`:
+ *  - 'formspree'  -> 'https://formspree.io/f/XXXXXXX'
+ *  - 'web3forms'  -> 'https://api.web3forms.com/submit' + accessKey
+ *  - 'getform'    -> 'https://getform.io/f/XXXXXXX'
  *  - 'generic'    -> cualquier endpoint propio que acepte JSON y responda 2xx
- * Mientras endpoint esté vacío, el formulario NO envía nada y lo dice claramente.
  */
 export const FORM = {
-  provider: fromEnv('VITE_FORM_PROVIDER', 'formspree'),
-  endpoint: fromEnv('VITE_FORM_ENDPOINT', ''), // [PENDIENTE]
+  provider: fromEnv('VITE_FORM_PROVIDER', 'formsubmit'),
+  endpoint: fromEnv('VITE_FORM_ENDPOINT', 'https://formsubmit.co/ajax/kiddloremzzz@gmail.com'),
   accessKey: fromEnv('VITE_FORM_ACCESS_KEY', ''), // Solo Web3Forms. Es una clave pública de formulario, no un secreto.
-  minSecondsBeforeSubmit: 4, // Antispam: tiempo mínimo para rellenar el formulario.
-  subject: 'Nueva solicitud de presupuesto — web NEXORA MEDIA',
+  minSecondsBeforeSubmit: 4, // Antispam propio: tiempo mínimo para rellenar el formulario.
+  subject: 'Nueva solicitud web — Nexora Media',
+  template: 'table',
 };
 
-/** Datos legales del titular. TODOS deben completarse antes de recoger datos reales. */
+/** Datos legales del titular. Lo vacío se marca como [PENDIENTE] en las páginas legales.
+ * El número de identificación fiscal no se guarda en este archivo ni en JSON-LD, metadatos
+ * o el pie: solo se muestra, escrito a mano, en el aviso legal (LSSI-CE art. 10).
+ */
 export const LEGAL = {
-  ownerName: '', // Nombre y apellidos o razón social  [PENDIENTE]
-  taxId: '', // NIF / CIF  [PENDIENTE]
+  ownerName: 'Francisco Timas Oubiña',
+  legalForm: 'persona física (autónomo)',
+  taxId: '', // Intencionadamente vacío. No rellenar aquí.
   address: '', // Domicilio a efectos de notificaciones  [PENDIENTE]
-  email: '', // Correo para ejercicio de derechos  [PENDIENTE]
-  registry: '', // Datos registrales si es sociedad (opcional)  [PENDIENTE si aplica]
+  email: fromEnv('VITE_CONTACT_EMAIL', 'kiddloremzzz@gmail.com'),
+  registry: '', // No aplica: el titular es una persona física, no una sociedad.
   lastUpdated: '', // Fecha de la última revisión legal  [PENDIENTE]
 };
 

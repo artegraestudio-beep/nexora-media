@@ -3,6 +3,19 @@ import { FORM, SITE, isConfigured } from '../config/site.js';
 export const formIsConnected = () =>
   isConfigured(FORM.endpoint) && (FORM.provider !== 'web3forms' || isConfigured(FORM.accessKey));
 
+const isExplicitSuccess = (body) => {
+  if (!body || typeof body !== 'object') return false;
+  const s = body.success;
+  return s === true || s === 'true';
+};
+
+const isExplicitFailure = (body) => {
+  if (!body || typeof body !== 'object') return false;
+  const s = body.success;
+  const ok = body.ok;
+  return s === false || s === 'false' || ok === false || ok === 'false';
+};
+
 /**
  * Envía la solicitud al proveedor configurado.
  * Devuelve { ok: true } SOLO si el servidor responde 2xx y no indica error.
@@ -19,6 +32,15 @@ export async function submitLead(data, { timeoutMs = 15000 } = {}) {
     origen: SITE.name,
     pagina: typeof window !== 'undefined' ? window.location.href : '',
   };
+
+  if (FORM.provider === 'formsubmit') {
+    payload._subject = FORM.subject;
+    payload._template = FORM.template || 'table';
+    // Antispam propio (honeypot + tiempo mínimo) se mantiene; desactivamos el captcha de FormSubmit.
+    payload._captcha = 'false';
+    payload._honey = '';
+  }
+
   if (FORM.provider === 'web3forms') {
     payload.access_key = FORM.accessKey;
     payload.subject = FORM.subject;
@@ -40,9 +62,16 @@ export async function submitLead(data, { timeoutMs = 15000 } = {}) {
     } catch {
       body = null;
     }
-    // Algunos proveedores devuelven 200 con { success: false } o { ok: false }.
-    const explicitFailure = body && (body.success === false || body.ok === false);
-    if (!res.ok || explicitFailure) {
+
+    // FormSubmit responde 200 con { success: "true" | "false" }. Exigimos el campo success.
+    if (FORM.provider === 'formsubmit') {
+      if (!res.ok || isExplicitFailure(body) || !isExplicitSuccess(body)) {
+        return { ok: false, reason: 'server', status: res.status };
+      }
+      return { ok: true };
+    }
+
+    if (!res.ok || isExplicitFailure(body)) {
       return { ok: false, reason: 'server', status: res.status };
     }
     return { ok: true };

@@ -244,8 +244,8 @@ export default function ContactForm() {
 
       {/* Campo trampa antispam: oculto para personas y lectores de pantalla */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor={id('website')}>No rellenes este campo</label>
-        <input id={id('website')} name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+        <label htmlFor={id('_honey')}>No rellenes este campo</label>
+        <input id={id('_honey')} name="_honey" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       </div>
 
       <div className="field">

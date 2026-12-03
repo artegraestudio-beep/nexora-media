@@ -93,29 +93,18 @@ npm run preview      # vista previa de la compilación
 
 ---
 
-## 4. Conectar el formulario (gratis)
+## 4. Formulario, correo y WhatsApp
 
-Todo se configura en **un único archivo: `src/config/site.js`** (objeto `FORM`). Opciones gratuitas compatibles:
+La web está conectada así en `src/config/site.js`:
 
-**Formspree (recomendado para empezar)**
-1. Crea una cuenta en formspree.io con el correo donde quieras recibir las solicitudes y crea un formulario.
-2. Copia el endpoint (`https://formspree.io/f/xxxxxxx`).
-3. En `src/config/site.js`: `provider: 'formspree'`, `endpoint: 'https://formspree.io/f/xxxxxxx'`.
+- **Correo público:** kiddloremzzz@gmail.com (enlaces `mailto:` y ejercicio de derechos).
+- **Teléfono / WhatsApp:** +34 663 82 19 09. El botón de WhatsApp abre `https://wa.me/34663821909` con un mensaje inicial en español. Si vacías el número en la configuración, el botón se oculta.
+- **Formulario:** FormSubmit (gratis, sin cuenta) en `https://formsubmit.co/ajax/kiddloremzzz@gmail.com`. El envío es POST JSON; el asunto es «Nueva solicitud web — Nexora Media»; plantilla de tabla; captcha de FormSubmit desactivado porque ya hay antispam propio (campo trampa `_honey` + tiempo mínimo). El éxito solo se muestra si la respuesta incluye `success: true`.
 
-**Web3Forms**
-1. Obtén una *Access Key* en web3forms.com con tu correo.
-2. `provider: 'web3forms'`, `endpoint: 'https://api.web3forms.com/submit'`, `accessKey: 'tu-clave'`.
+### Activación obligatoria (FormSubmit)
+FormSubmit, en el **primer envío real**, manda un correo de activación a kiddloremzzz@gmail.com. Hasta que pulses el enlace de ese correo, **las solicitudes no se entregan**. Haz tú esa primera prueba desde la web publicada (no se ha hecho ningún envío de prueba desde el desarrollo) y revisa también la carpeta de spam. Los envíos siguientes deberían llegar ya al buzón.
 
-**Getform / endpoint propio**: `provider: 'getform'` o `'generic'` con un endpoint que acepte `POST` JSON y responda 2xx.
-
-Alternativa sin tocar código: crea en GitHub las variables de repositorio `VITE_FORM_PROVIDER`, `VITE_FORM_ENDPOINT` y `VITE_FORM_ACCESS_KEY` (son valores públicos, no secretos).
-
-**Antes de anunciar el formulario:** haz un envío real de prueba desde la web publicada y comprueba que llega al correo. Revisa también la política de privacidad (proveedor y transferencias internacionales).
-
-### WhatsApp, correo y redes
-En `src/config/site.js` → `CONTACT`:
-- `whatsappNumber`: solo dígitos con prefijo, p. ej. `34600111222`. Si está vacío, **el botón de WhatsApp no aparece**.
-- `email`, `phone`, `social.instagram`, etc. Lo vacío no se muestra.
+Si más adelante cambias de proveedor, puedes usar Formspree, Web3Forms o Getform dejando `provider` y `endpoint` en el mismo archivo (o las variables de repositorio `VITE_FORM_PROVIDER` / `VITE_FORM_ENDPOINT`).
 
 ---
 
@@ -146,16 +135,16 @@ No se incluye un panel en la web estática porque **no sería seguro** sin backe
 ## 7. ✅ Lista de datos e integraciones pendientes para empezar a recibir clientes
 
 **Imprescindible antes de recoger datos personales**
-- [ ] **Titular**: nombre y apellidos o razón social → `LEGAL.ownerName`
-- [ ] **NIF/CIF** → `LEGAL.taxId` (y alta como autónomo/sociedad si procede)
+- [x] **Titular**: Francisco Timas Oubiña (persona física, autónomo)
+- [x] **Identificación fiscal**: incluida únicamente en el aviso legal (LSSI-CE art. 10). No aparece en privacidad, cookies, pie, metadatos ni datos estructurados.
 - [ ] **Domicilio** a efectos de notificaciones → `LEGAL.address`
-- [ ] **Correo profesional** para contacto y derechos RGPD → `CONTACT.email` / `LEGAL.email`
-- [ ] **Endpoint del formulario** (Formspree/Web3Forms…) + envío de prueba real → `FORM`
-- [ ] **Revisión legal** de Aviso legal, Privacidad y Cookies por un profesional; completar todos los **[PENDIENTE]** (plazo de conservación, proveedor del formulario, jurisdicción, fecha)
+- [x] **Correo de contacto** y para ejercer derechos: kiddloremzzz@gmail.com
+- [x] **Formulario** conectado a FormSubmit (destino: el mismo correo). Pendiente: **primer envío de prueba hecho por ti** y pulsar el enlace de activación que llegará a ese buzón.
+- [ ] **Revisión legal** de Aviso legal, Privacidad y Cookies por un profesional; completar los **[PENDIENTE]** que quedan (domicilio, plazo de conservación, [REVISAR] transferencias internacionales de FormSubmit, jurisdicción, fecha de revisión)
 - [ ] Confirmar con la asesoría si los precios se muestran con o sin IVA → `PRICING_TAX_NOTE`
 
 **Muy recomendable para captar clientes**
-- [ ] **Teléfono / WhatsApp Business** → `CONTACT.whatsappNumber` y `CONTACT.phone`
+- [x] **Teléfono / WhatsApp**: +34 663 82 19 09
 - [ ] **Perfil de Empresa en Google (Google Business Profile)** con zona de servicio Pontevedra/Galicia
 - [ ] **Dominio propio** (p. ej. `.es`) + correo con el dominio
 - [ ] **Google Search Console**: verificar la web y enviar `sitemap.xml`

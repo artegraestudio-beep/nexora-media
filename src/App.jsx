@@ -13,7 +13,7 @@ const Process = lazy(() => import('./pages/Process.jsx'));
 const FaqPage = lazy(() => import('./pages/FaqPage.jsx'));
 const Contact = lazy(() => import('./pages/Contact.jsx'));
 import NotFound from './pages/NotFound.jsx';
-const LegalNotice = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.LegalNotice })));
+const AvisoLegal = lazy(() => import('./pages/AvisoLegal.jsx'));
 const Privacy = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Privacy })));
 const Cookies = lazy(() => import('./pages/Legal.jsx').then((m) => ({ default: m.Cookies })));
 
@@ -39,7 +39,7 @@ export default function App() {
           <Route path="como-trabajamos" element={<Process />} />
           <Route path="preguntas-frecuentes" element={<FaqPage />} />
           <Route path="contacto" element={<Contact />} />
-          <Route path="aviso-legal" element={<LegalNotice />} />
+          <Route path="aviso-legal" element={<AvisoLegal />} />
           <Route path="privacidad" element={<Privacy />} />
           <Route path="cookies" element={<Cookies />} />
           <Route path="*" element={<NotFound />} />
