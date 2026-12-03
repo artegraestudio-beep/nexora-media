@@ -1,0 +1,9 @@
+node_modules
+dist
+screenshots-review/*.tmp
+.DS_Store
+*.log
+.env
+.env.*
+
+screenshots-review/

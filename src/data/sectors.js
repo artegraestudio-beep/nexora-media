@@ -1,0 +1,51 @@
+/** Soluciones por sectores (datos puros). */
+export const sectors = [
+  {
+    id: 'restaurantes',
+    title: 'Restaurantes y cafeterías',
+    icon: 'utensils',
+    pain: 'Tus clientes buscan dónde comer desde el móvil y deciden en segundos.',
+    solution: 'Carta legible, horarios, mapa, botón de llamada y enlace a reservas o pedidos.',
+    service: 'webs-para-restaurantes',
+  },
+  {
+    id: 'peluquerias',
+    title: 'Peluquerías y centros de estética',
+    icon: 'sparkle',
+    pain: 'Tu estilo se tiene que ver antes de que te pidan cita.',
+    solution: 'Galería de trabajos, servicios y precios, y acceso directo a la cita.',
+    service: 'webs-para-peluquerias-y-estetica',
+  },
+  {
+    id: 'talleres',
+    title: 'Talleres mecánicos',
+    icon: 'wrench',
+    pain: 'La confianza es clave para elegir taller.',
+    solution: 'Especialidades, marcas, horarios y solicitud de presupuesto o cita.',
+    service: 'webs-para-talleres-y-comercios',
+  },
+  {
+    id: 'comercios',
+    title: 'Comercios locales',
+    icon: 'store',
+    pain: 'Competir con las grandes superficies exige estar presente en Internet.',
+    solution: 'Escaparate digital con productos destacados, ubicación y contacto. Tienda online opcional.',
+    service: 'webs-para-talleres-y-comercios',
+  },
+  {
+    id: 'autonomos',
+    title: 'Autónomos y profesionales',
+    icon: 'user',
+    pain: 'Necesitas transmitir profesionalidad sin grandes inversiones.',
+    solution: 'Web personal o landing page con tus servicios, experiencia y un contacto claro.',
+    service: 'landing-pages',
+  },
+  {
+    id: 'pymes',
+    title: 'Pequeñas empresas',
+    icon: 'building',
+    pain: 'Tu web anticuada no refleja lo que tu empresa es hoy.',
+    solution: 'Web corporativa moderna o rediseño completo, preparada para crecer.',
+    service: 'diseno-web-corporativo',
+  },
+];
