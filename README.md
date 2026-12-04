@@ -97,9 +97,9 @@ npm run preview      # vista previa de la compilación
 
 La web está conectada así en `src/config/site.js`:
 
-- **Correo público:** kiddloremzzz@gmail.com (enlaces `mailto:` y ejercicio de derechos).
+- **Correo público:** nexoramediasolucionesweb@gmail.com (enlaces `mailto:` y ejercicio de derechos).
 - **Teléfono / WhatsApp:** +34 663 82 19 09. El botón de WhatsApp abre `https://wa.me/34663821909` con un mensaje inicial en español. Si vacías el número en la configuración, el botón se oculta.
-- **Formulario:** Web3Forms en `https://api.web3forms.com/submit`. El envío es POST JSON con la clave de acceso pública, asunto «Nueva solicitud web — Nexora Media», remitente «Web Nexora Media» y `replyto` igual al correo de quien escribe. Antispam: campo trampa `botcheck` (convenio de Web3Forms) + tiempo mínimo de rellenado. El éxito solo se muestra si la respuesta trae `success === true`. Las solicitudes llegan a kiddloremzzz@gmail.com.
+- **Formulario:** Web3Forms en `https://api.web3forms.com/submit`. El envío es POST JSON con la clave de acceso pública, asunto «Nueva solicitud web — Nexora Media», remitente «Web Nexora Media» y `replyto` igual al correo de quien escribe. Antispam: campo trampa `botcheck` (convenio de Web3Forms) + tiempo mínimo de rellenado. El éxito solo se muestra si la respuesta trae `success === true`. Las solicitudes llegan a nexoramediasolucionesweb@gmail.com.
 
 Si más adelante cambias de proveedor, puedes ajustar `provider`, `endpoint` y, si aplica, `accessKey` en el mismo archivo (o las variables de repositorio `VITE_FORM_PROVIDER` / `VITE_FORM_ENDPOINT` / `VITE_FORM_ACCESS_KEY`).
 
@@ -135,8 +135,8 @@ No se incluye un panel en la web estática porque **no sería seguro** sin backe
 - [x] **Titular**: Francisco Timas Oubiña (persona física, autónomo)
 - [x] **Identificación fiscal**: incluida únicamente en el aviso legal (LSSI-CE art. 10). No aparece en privacidad, cookies, pie, metadatos ni datos estructurados.
 - [ ] **Domicilio** a efectos de notificaciones → `LEGAL.address`
-- [x] **Correo de contacto** y para ejercer derechos: kiddloremzzz@gmail.com
-- [x] **Formulario** conectado a Web3Forms (destino: kiddloremzzz@gmail.com). No requiere correo de activación.
+- [x] **Correo de contacto** y para ejercer derechos: nexoramediasolucionesweb@gmail.com
+- [x] **Formulario** conectado a Web3Forms (destino: nexoramediasolucionesweb@gmail.com). No requiere correo de activación.
 - [ ] **Revisión legal** de Aviso legal, Privacidad y Cookies por un profesional; completar los **[PENDIENTE]** que quedan (domicilio, plazo de conservación, [REVISAR] transferencias internacionales de Web3Forms, jurisdicción, fecha de revisión)
 - [ ] Confirmar con la asesoría si los precios se muestran con o sin IVA → `PRICING_TAX_NOTE`
 

@@ -32,7 +32,7 @@ export const SITE = {
 
 /** Datos de contacto públicos. Vacío = pendiente (no se muestra). */
 export const CONTACT = {
-  email: fromEnv('VITE_CONTACT_EMAIL', 'kiddloremzzz@gmail.com'),
+  email: fromEnv('VITE_CONTACT_EMAIL', 'nexoramediasolucionesweb@gmail.com'),
   // Internacional, solo dígitos, para wa.me (España +34).
   whatsappNumber: fromEnv('VITE_WHATSAPP_NUMBER', '34663821909'),
   // Teléfono visible y enlace tel:.
@@ -62,7 +62,7 @@ export const CONTACT = {
 export const FORM = {
   provider: fromEnv('VITE_FORM_PROVIDER', 'web3forms'),
   endpoint: fromEnv('VITE_FORM_ENDPOINT', 'https://api.web3forms.com/submit'),
-  accessKey: fromEnv('VITE_FORM_ACCESS_KEY', '597da46a-a543-4787-af05-ba58a62dcf2a'),
+  accessKey: fromEnv('VITE_FORM_ACCESS_KEY', '81cb4e0a-1dd4-4954-941e-68a942c1f63d'),
   minSecondsBeforeSubmit: 4, // Antispam propio: tiempo mínimo para rellenar el formulario.
   subject: 'Nueva solicitud web — Nexora Media',
   fromName: 'Web Nexora Media',
@@ -77,7 +77,7 @@ export const LEGAL = {
   legalForm: 'persona física (autónomo)',
   taxId: '', // Intencionadamente vacío. No rellenar aquí.
   address: '', // Domicilio a efectos de notificaciones  [PENDIENTE]
-  email: fromEnv('VITE_CONTACT_EMAIL', 'kiddloremzzz@gmail.com'),
+  email: fromEnv('VITE_CONTACT_EMAIL', 'nexoramediasolucionesweb@gmail.com'),
   registry: '', // No aplica: el titular es una persona física, no una sociedad.
   lastUpdated: '', // Fecha de la última revisión legal  [PENDIENTE]
 };
