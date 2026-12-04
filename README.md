@@ -102,7 +102,9 @@ La web está conectada así en `src/config/site.js`:
 - **Formulario:** FormSubmit (gratis, sin cuenta) en `https://formsubmit.co/ajax/kiddloremzzz@gmail.com`. El envío es POST JSON; el asunto es «Nueva solicitud web — Nexora Media»; plantilla de tabla; captcha de FormSubmit desactivado porque ya hay antispam propio (campo trampa `_honey` + tiempo mínimo). El éxito solo se muestra si la respuesta incluye `success: true`.
 
 ### Activación obligatoria (FormSubmit)
-FormSubmit, en el **primer envío real**, manda un correo de activación a kiddloremzzz@gmail.com. Hasta que pulses el enlace de ese correo, **las solicitudes no se entregan**. Haz tú esa primera prueba desde la web publicada (no se ha hecho ningún envío de prueba desde el desarrollo) y revisa también la carpeta de spam. Los envíos siguientes deberían llegar ya al buzón.
+FormSubmit, en el **primer envío real**, responde que el formulario necesita activación (HTTP 200 con `success: "false"`) y dice haber enviado un correo a kiddloremzzz@gmail.com. Hasta que pulses el enlace «Activate Form» de ese correo, **las solicitudes no se entregan al buzón**. La web muestra un error claro en ese caso, nunca un éxito falso.
+
+Si el correo de activación no aparece: busca «FormSubmit» o «Activate Form» en la bandeja, en **Spam** y en **Promociones**; el remitente suele ser `submissions@formsubmit.co`. Añádelo a contactos si lo encuentras. Vuelve a enviar el formulario para que FormSubmit genere otro correo de activación. Si tras varios intentos no llega nada, FormSubmit puede no estar entregando bien a Gmail (su remitente ha llegado a aparecer en listas antispam); en ese caso usa WhatsApp o el correo directo y plantea cambiar a Web3Forms o Formspree (requieren una clave o una cuenta).
 
 Si más adelante cambias de proveedor, puedes usar Formspree, Web3Forms o Getform dejando `provider` y `endpoint` en el mismo archivo (o las variables de repositorio `VITE_FORM_PROVIDER` / `VITE_FORM_ENDPOINT`).
 

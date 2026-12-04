@@ -16,21 +16,28 @@ const isExplicitFailure = (body) => {
   return s === false || s === 'false' || ok === false || ok === 'false';
 };
 
+const isActivationMessage = (message) =>
+  typeof message === 'string' && /activat/i.test(message);
+
+const fail = (reason, extra = {}) => ({ ok: false, reason, ...extra });
+
 /**
  * Envía la solicitud al proveedor configurado.
  * Devuelve { ok: true } SOLO si el servidor responde 2xx y no indica error.
- * Nunca simula un envío correcto.
+ * Nunca simula un envío correcto. Si FormSubmit pide activación (success: "false"),
+ * se devuelve reason: 'activation' — nunca éxito.
  */
 export async function submitLead(data, { timeoutMs = 15000 } = {}) {
   if (!formIsConnected()) {
-    return { ok: false, reason: 'not-configured' };
+    return fail('not-configured');
   }
 
+  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
   const payload = {
     ...data,
     _subject: FORM.subject,
     origen: SITE.name,
-    pagina: typeof window !== 'undefined' ? window.location.href : '',
+    pagina: pageUrl,
   };
 
   if (FORM.provider === 'formsubmit') {
@@ -39,6 +46,9 @@ export async function submitLead(data, { timeoutMs = 15000 } = {}) {
     // Antispam propio (honeypot + tiempo mínimo) se mantiene; desactivamos el captcha de FormSubmit.
     payload._captcha = 'false';
     payload._honey = '';
+    // FormSubmit recomienda _url en peticiones cross-origin (p. ej. GitHub Pages),
+    // porque el navegador solo envía el origen en el Referer.
+    if (pageUrl) payload._url = pageUrl;
   }
 
   if (FORM.provider === 'web3forms') {
@@ -53,6 +63,7 @@ export async function submitLead(data, { timeoutMs = 15000 } = {}) {
     const res = await fetch(FORM.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      referrerPolicy: 'origin-when-cross-origin',
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -63,20 +74,24 @@ export async function submitLead(data, { timeoutMs = 15000 } = {}) {
       body = null;
     }
 
-    // FormSubmit responde 200 con { success: "true" | "false" }. Exigimos el campo success.
+    const message = body && typeof body.message === 'string' ? body.message : '';
+
     if (FORM.provider === 'formsubmit') {
+      if (isActivationMessage(message)) {
+        return fail('activation', { status: res.status, message });
+      }
       if (!res.ok || isExplicitFailure(body) || !isExplicitSuccess(body)) {
-        return { ok: false, reason: 'server', status: res.status };
+        return fail('server', { status: res.status, message });
       }
       return { ok: true };
     }
 
     if (!res.ok || isExplicitFailure(body)) {
-      return { ok: false, reason: 'server', status: res.status };
+      return fail('server', { status: res.status, message });
     }
     return { ok: true };
   } catch (err) {
-    return { ok: false, reason: err?.name === 'AbortError' ? 'timeout' : 'network' };
+    return fail(err?.name === 'AbortError' ? 'timeout' : 'network');
   } finally {
     clearTimeout(timer);
   }
