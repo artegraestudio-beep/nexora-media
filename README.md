@@ -99,14 +99,9 @@ La web está conectada así en `src/config/site.js`:
 
 - **Correo público:** kiddloremzzz@gmail.com (enlaces `mailto:` y ejercicio de derechos).
 - **Teléfono / WhatsApp:** +34 663 82 19 09. El botón de WhatsApp abre `https://wa.me/34663821909` con un mensaje inicial en español. Si vacías el número en la configuración, el botón se oculta.
-- **Formulario:** FormSubmit (gratis, sin cuenta) en `https://formsubmit.co/ajax/kiddloremzzz@gmail.com`. El envío es POST JSON; el asunto es «Nueva solicitud web — Nexora Media»; plantilla de tabla; captcha de FormSubmit desactivado porque ya hay antispam propio (campo trampa `_honey` + tiempo mínimo). El éxito solo se muestra si la respuesta incluye `success: true`.
+- **Formulario:** Web3Forms en `https://api.web3forms.com/submit`. El envío es POST JSON con la clave de acceso pública, asunto «Nueva solicitud web — Nexora Media», remitente «Web Nexora Media» y `replyto` igual al correo de quien escribe. Antispam: campo trampa `botcheck` (convenio de Web3Forms) + tiempo mínimo de rellenado. El éxito solo se muestra si la respuesta trae `success === true`. Las solicitudes llegan a kiddloremzzz@gmail.com.
 
-### Activación obligatoria (FormSubmit)
-FormSubmit, en el **primer envío real**, responde que el formulario necesita activación (HTTP 200 con `success: "false"`) y dice haber enviado un correo a kiddloremzzz@gmail.com. Hasta que pulses el enlace «Activate Form» de ese correo, **las solicitudes no se entregan al buzón**. La web muestra un error claro en ese caso, nunca un éxito falso.
-
-Si el correo de activación no aparece: busca «FormSubmit» o «Activate Form» en la bandeja, en **Spam** y en **Promociones**; el remitente suele ser `submissions@formsubmit.co`. Añádelo a contactos si lo encuentras. Vuelve a enviar el formulario para que FormSubmit genere otro correo de activación. Si tras varios intentos no llega nada, FormSubmit puede no estar entregando bien a Gmail (su remitente ha llegado a aparecer en listas antispam); en ese caso usa WhatsApp o el correo directo y plantea cambiar a Web3Forms o Formspree (requieren una clave o una cuenta).
-
-Si más adelante cambias de proveedor, puedes usar Formspree, Web3Forms o Getform dejando `provider` y `endpoint` en el mismo archivo (o las variables de repositorio `VITE_FORM_PROVIDER` / `VITE_FORM_ENDPOINT`).
+Si más adelante cambias de proveedor, puedes ajustar `provider`, `endpoint` y, si aplica, `accessKey` en el mismo archivo (o las variables de repositorio `VITE_FORM_PROVIDER` / `VITE_FORM_ENDPOINT` / `VITE_FORM_ACCESS_KEY`).
 
 ---
 
@@ -141,8 +136,8 @@ No se incluye un panel en la web estática porque **no sería seguro** sin backe
 - [x] **Identificación fiscal**: incluida únicamente en el aviso legal (LSSI-CE art. 10). No aparece en privacidad, cookies, pie, metadatos ni datos estructurados.
 - [ ] **Domicilio** a efectos de notificaciones → `LEGAL.address`
 - [x] **Correo de contacto** y para ejercer derechos: kiddloremzzz@gmail.com
-- [x] **Formulario** conectado a FormSubmit (destino: el mismo correo). Pendiente: **primer envío de prueba hecho por ti** y pulsar el enlace de activación que llegará a ese buzón.
-- [ ] **Revisión legal** de Aviso legal, Privacidad y Cookies por un profesional; completar los **[PENDIENTE]** que quedan (domicilio, plazo de conservación, [REVISAR] transferencias internacionales de FormSubmit, jurisdicción, fecha de revisión)
+- [x] **Formulario** conectado a Web3Forms (destino: kiddloremzzz@gmail.com). No requiere correo de activación.
+- [ ] **Revisión legal** de Aviso legal, Privacidad y Cookies por un profesional; completar los **[PENDIENTE]** que quedan (domicilio, plazo de conservación, [REVISAR] transferencias internacionales de Web3Forms, jurisdicción, fecha de revisión)
 - [ ] Confirmar con la asesoría si los precios se muestran con o sin IVA → `PRICING_TAX_NOTE`
 
 **Muy recomendable para captar clientes**

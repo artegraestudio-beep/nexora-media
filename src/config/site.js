@@ -51,23 +51,21 @@ export const CONTACT = {
 
 /**
  * FORMULARIO DE CONTACTO
- * Proveedor actual: FormSubmit (https://formsubmit.co/ajax/<correo>), gratuito y sin cuenta.
- * El primer envío real envía un correo de activación a ese buzón; hasta que se pulse el
- * enlace, las solicitudes no llegan. No simular envíos de prueba desde el desarrollo.
+ * Proveedor actual: Web3Forms (https://api.web3forms.com/submit).
+ * La accessKey es una clave pública de frontend (no un secreto de servidor).
  *
  * Otros proveedores compatibles si se cambia `provider` y `endpoint`:
  *  - 'formspree'  -> 'https://formspree.io/f/XXXXXXX'
- *  - 'web3forms'  -> 'https://api.web3forms.com/submit' + accessKey
  *  - 'getform'    -> 'https://getform.io/f/XXXXXXX'
  *  - 'generic'    -> cualquier endpoint propio que acepte JSON y responda 2xx
  */
 export const FORM = {
-  provider: fromEnv('VITE_FORM_PROVIDER', 'formsubmit'),
-  endpoint: fromEnv('VITE_FORM_ENDPOINT', 'https://formsubmit.co/ajax/kiddloremzzz@gmail.com'),
-  accessKey: fromEnv('VITE_FORM_ACCESS_KEY', ''), // Solo Web3Forms. Es una clave pública de formulario, no un secreto.
+  provider: fromEnv('VITE_FORM_PROVIDER', 'web3forms'),
+  endpoint: fromEnv('VITE_FORM_ENDPOINT', 'https://api.web3forms.com/submit'),
+  accessKey: fromEnv('VITE_FORM_ACCESS_KEY', '597da46a-a543-4787-af05-ba58a62dcf2a'),
   minSecondsBeforeSubmit: 4, // Antispam propio: tiempo mínimo para rellenar el formulario.
   subject: 'Nueva solicitud web — Nexora Media',
-  template: 'table',
+  fromName: 'Web Nexora Media',
 };
 
 /** Datos legales del titular. Lo vacío se marca como [PENDIENTE] en las páginas legales.

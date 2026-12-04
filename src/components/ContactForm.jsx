@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import ContactChannels from './ContactChannels.jsx';
-import { FORM, CONTACT, isConfigured } from '../config/site.js';
+import { FORM } from '../config/site.js';
 import { submitLead, formIsConnected } from '../lib/submitLead.js';
 import { validateLead, PROJECT_TYPES, BUDGETS, LIMITS } from '../lib/validateLead.js';
 
@@ -129,6 +129,7 @@ export default function ContactForm() {
       descripcion: rest.message.trim(),
       consentimiento: 'Sí — acepta la política de privacidad',
       fecha_consentimiento: new Date().toISOString(),
+      botcheck: '',
     });
     submittingRef.current = false;
 
@@ -142,15 +143,12 @@ export default function ContactForm() {
       setValues(EMPTY);
       return;
     }
-    const inbox = isConfigured(CONTACT.email) ? CONTACT.email : 'tu correo de contacto';
     const msg =
       result.reason === 'timeout'
         ? 'El servidor ha tardado demasiado en responder y no podemos confirmar el envío. Inténtalo de nuevo en unos minutos.'
         : result.reason === 'network'
           ? 'No hay conexión con el servicio de envío. Comprueba tu conexión a Internet e inténtalo de nuevo. Tu solicitud NO se ha enviado.'
-          : result.reason === 'activation'
-            ? `FormSubmit ha recibido tu solicitud, pero el formulario todavía no está activado, así que la consulta NO se ha entregado al buzón. El servicio indica que acaba de enviar un correo de activación a ${inbox}. Busca «FormSubmit» o «Activate Form» en la bandeja de entrada, en Spam y en Promociones (el remitente suele ser submissions@formsubmit.co). Abre el enlace de activación y, después, vuelve a enviar el formulario.`
-            : 'El servicio de envío ha rechazado la solicitud. Tu solicitud NO se ha enviado. Inténtalo más tarde o utiliza otro canal de contacto.';
+          : 'El servicio de envío ha rechazado la solicitud. Tu solicitud NO se ha enviado. Inténtalo más tarde o utiliza otro canal de contacto.';
     setStatus({ type: 'error', message: msg });
   };
 
@@ -247,8 +245,8 @@ export default function ContactForm() {
 
       {/* Campo trampa antispam: oculto para personas y lectores de pantalla */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor={id('_honey')}>No rellenes este campo</label>
-        <input id={id('_honey')} name="_honey" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+        <label htmlFor={id('botcheck')}>No rellenes este campo</label>
+        <input id={id('botcheck')} name="botcheck" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       </div>
 
       <div className="field">
